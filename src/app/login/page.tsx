@@ -7,7 +7,10 @@ import { createClient } from "@/lib/supabase/client";
 
 export default function LoginPage() {
   const [blad, setBlad] = useState(
-    () => new URLSearchParams(window.location.search).get("blad") ?? ""
+    () =>
+      typeof window === "undefined"
+        ? ""
+        : (new URLSearchParams(window.location.search).get("blad") ?? "")
   );
 
   async function zalogujPrzezGoogle() {
