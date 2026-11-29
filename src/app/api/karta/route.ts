@@ -7,6 +7,23 @@ import { LIMIT_GENEROWAN } from "@/lib/limit";
 import type { KartaKandydata } from "@/lib/types";
 
 
+const LICZnikZapytan = new Map<string, { liczba: number; reset: number }>();
+
+function czyPrzekroczonoLimitIP(request: Request, maxNaMinute = 10): boolean {
+  const ip =
+    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
+    request.headers.get("x-real-ip") ??
+    "nieznany";
+  const teraz = Date.now();
+  const wpis = LICZnikZapytan.get(ip);
+  if (!wpis || teraz > wpis.reset) {
+    LICZnikZapytan.set(ip, { liczba: 1, reset: teraz + 60_000 });
+    return false;
+  }
+  wpis.liczba += 1;
+  return wpis.liczba > maxNaMinute;
+}
+
 function wyciagnijJson(tekst: string): KartaKandydata {
   const oczyszczony = tekst.replace(/```json/gi, "").replace(/```/g, "").trim();
   const start = oczyszczony.indexOf("{");
@@ -16,6 +33,9 @@ function wyciagnijJson(tekst: string): KartaKandydata {
 
 export async function POST(request: Request) {
   try {
+    if (czyPrzekroczonoLimitIP(request)) {
+      return NextResponse.json({ blad: "Za dużo zapytań — spróbuj za minutę." }, { status: 429 });
+    }
     if (!process.env.ANTHROPIC_API_KEY) {
       return NextResponse.json(
         { blad: "Brak klucza ANTHROPIC_API_KEY — uzupełnij .env.local i zrestartuj serwer (Ctrl+C, npm run dev)" },

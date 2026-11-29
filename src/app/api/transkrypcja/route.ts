@@ -2,12 +2,33 @@ import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { czyEmailDozwolony } from "@/lib/dostep";
 
+
+const LICZnikZapytan = new Map<string, { liczba: number; reset: number }>();
+
+function czyPrzekroczonoLimitIP(request: Request, maxNaMinute = 10): boolean {
+  const ip =
+    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
+    request.headers.get("x-real-ip") ??
+    "nieznany";
+  const teraz = Date.now();
+  const wpis = LICZnikZapytan.get(ip);
+  if (!wpis || teraz > wpis.reset) {
+    LICZnikZapytan.set(ip, { liczba: 1, reset: teraz + 60_000 });
+    return false;
+  }
+  wpis.liczba += 1;
+  return wpis.liczba > maxNaMinute;
+}
+
 function etykietaMowcy(speaker: number | null): string {
   return speaker === 0 ? "REKRUTER" : "KANDYDAT";
 }
 
 export async function POST(request: Request) {
   try {
+    if (czyPrzekroczonoLimitIP(request)) {
+      return NextResponse.json({ blad: "Za dużo zapytań — spróbuj za minutę." }, { status: 429 });
+    }
     if (!process.env.DEEPGRAM_API_KEY) {
       return NextResponse.json(
         { blad: "Brak klucza DEEPGRAM_API_KEY — uzupełnij .env.local i zrestartuj serwer" },
