@@ -22,6 +22,7 @@ export default function KandydaciPage() {
   const [edytowany, setEdytowany] = useState<Kandydat | null>(null);
   const [form, setForm] = useState(PUSTY);
   const [szukaj, setSzukaj] = useState("");
+  const [pokazFormularz, setPokazFormularz] = useState(false);
 
   async function pobierz() {
     const supabase = createClient();
@@ -41,6 +42,7 @@ export default function KandydaciPage() {
   function zacznijDodawanie() {
     setEdytowany(null);
     setForm(PUSTY);
+    setPokazFormularz(true);
   }
 
   function zacznijEdycje(k: Kandydat) {
@@ -55,6 +57,7 @@ export default function KandydaciPage() {
       notatki: k.notatki,
       status: k.status,
     });
+    setPokazFormularz(true);
   }
 
   async function zapisz(event: FormEvent<HTMLFormElement>) {
@@ -89,6 +92,7 @@ export default function KandydaciPage() {
     }
     setEdytowany(null);
     setForm(PUSTY);
+    setPokazFormularz(false);
     pobierz();
   }
 
@@ -132,7 +136,7 @@ export default function KandydaciPage() {
       {blad && <p className="text-sm text-destructive">{blad}</p>}
       {laduje && <p className="text-muted-foreground">Ładowanie…</p>}
 
-      {(edytowany || form !== PUSTY) && (
+      {pokazFormularz && (
         <Card>
           <CardHeader>
             <CardTitle>{edytowany ? "Edytuj kandydata" : "Nowy kandydat"}</CardTitle>
@@ -184,7 +188,7 @@ export default function KandydaciPage() {
               </div>
               <div className="flex gap-2">
                 <Button type="submit">{edytowany ? "Zapisz zmiany" : "Dodaj kandydata"}</Button>
-                <Button type="button" variant="outline" onClick={zacznijDodawanie}>Anuluj</Button>
+                <Button type="button" variant="outline" onClick={() => setPokazFormularz(false)}>Anuluj</Button>
               </div>
             </form>
           </CardContent>
