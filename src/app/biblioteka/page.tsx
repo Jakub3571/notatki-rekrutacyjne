@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/set-state-in-effect */
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
@@ -153,7 +154,7 @@ export default function BibliotekaPage() {
       <ul className="space-y-2">
         {przefiltrowane.map((k) => (
           <li key={k.id}>
-            <button
+            <button 
               type="button"
               onClick={() => setWybrana(wybrana?.id === k.id ? null : k)}
               className={`flex w-full flex-wrap items-center justify-between gap-2 rounded-lg border p-3 text-left hover:bg-muted ${

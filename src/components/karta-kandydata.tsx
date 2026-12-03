@@ -83,6 +83,12 @@ export function KartaKandydataView({
         </div>
       </CardHeader>
       <CardContent className="space-y-6">
+        {karta.notatka_skrocona && (
+  <div className="rounded-lg border border-primary/30 bg-primary/5 p-3">
+    <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">tl;dr — o czym była rozmowa</span>
+    <p className="mt-1 text-sm leading-relaxed">{karta.notatka_skrocona}</p>
+  </div>
+)}
         <Sekcja tytul="Podsumowanie">
           {edycja ? (
             <Textarea

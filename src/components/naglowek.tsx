@@ -30,6 +30,7 @@ export function Naglowek() {
             nativeButton={false}
             render={<Link href="/">Nowa rozmowa</Link>}
           />
+          <Button variant={sciezka === "/kandydaci" ? "default" : "outline"} size="sm" nativeButton={false} render={<Link href="/kandydaci">Kandydaci</Link>} />
           <Button
             variant={sciezka === "/biblioteka" ? "default" : "outline"}
             size="sm"
