@@ -37,6 +37,11 @@ export default function RegulaminPage() {
         <p className="text-sm leading-relaxed text-muted-foreground">
           AI generuje wyłącznie szkic notatki. Rekruter każdorazowo zatwierdza i może edytować treść przed użyciem.
           Aplikacja nigdy nie wysyła danych automatycznie do systemów zewnętrznych (ATS).
+          Zgodnie z art. 22 RODO żadna decyzja o kandydacie (odrzucenie, kolejny etap) nie jest podejmowana
+          wyłącznie automatycznie — zawsze wymaga kliknięcia przez człowieka. Kandydat może zażądać
+          wyjaśnienia, w jaki sposób AI wpłynęło na ocenę (art. 15 ust. 1 lit. h RODO).
+          System należy do kategorii wysokiego ryzyka wg AI Act (zał. III pkt 4) — stosowane są środki
+          wymagane dla deployera (nadzór człowieka, logi, retencja 30 dni, informacja dla kandydatów).
         </p>
       </section>
 

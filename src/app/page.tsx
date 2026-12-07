@@ -236,6 +236,11 @@ export default function StronaGlowna() {
               <Label htmlFor="zgoda" className="font-normal leading-relaxed">
                 Potwierdzam, że kandydat wyraził zgodę na nagrywanie i transkrypcję rozmowy rekrutacyjnej (art. 267 k.k.).
               </Label>
+              <p className="text-xs text-muted-foreground">
+                Informacja dla kandydata: transkrypcja rozmowy jest przetwarzana przez AI (modele Claude i Deepgram)
+                wyłącznie w celu przygotowania szkicu notatki. Karta kandydata to propozycja — ostateczną decyzję
+                zawsze podejmuje człowiek (rekruter), który może dowolnie edytować treść przed użyciem.
+              </p>
             </div>
             <div className="flex flex-wrap items-center gap-2">
               <Button type="submit" disabled={laduje || !zgoda || pozostalo === 0} className="w-full sm:w-auto">

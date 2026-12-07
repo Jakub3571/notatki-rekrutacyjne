@@ -56,6 +56,24 @@ export default function PolitykaPage() {
         </p>
       </section>
 
+      <section className="space-y-2">
+        <h2 className="font-semibold">8. Sztuczna inteligencja (RODO i AI Act)</h2>
+        <p className="text-sm leading-relaxed text-muted-foreground">
+          Aplikacja wykorzystuje modele AI (Claude — Anthropic, Deepgram) do przygotowania szkicu karty kandydata.
+          Zgodnie z art. 22 RODO żadna decyzja dotycząca kandydata nie jest podejmowana wyłącznie automatycznie —
+          karta jest szkicem, a ostateczną decyzję zawsze podejmuje człowiek (rekruter), który może ją dowolnie
+          edytować. Kandydat ma prawo wiedzieć, że w procesie użyto AI, oraz prawo do wyjaśnienia logiki
+          (art. 15 ust. 1 lit. h RODO) i do interwencji człowieka — kontakt: jakub98.cisz@gmail.com.
+        </p>
+        <p className="text-sm leading-relaxed text-muted-foreground">
+          Zgodnie z unijnym rozporządzeniem AI Act (2024/1689) systemy AI używane do oceny kandydatów w rekrutacji
+          są klasyfikowane jako systemy wysokiego ryzyka (załącznik III pkt 4). Jako użytkownik aplikacji (deployer)
+          stosujemy wymagane środki: nadzór człowieka, logowanie użycia, informowanie kandydatów, retencję danych
+          i ocenę skutków dla ochrony danych (DPIA). Pełne obowiązki dla systemów wysokiego ryzyka obowiązują
+          od 2 grudnia 2027 r.
+        </p>
+      </section>
+
       <p className="text-sm">
         <Link href="/" className="underline">← Wróć do aplikacji</Link>
       </p>
